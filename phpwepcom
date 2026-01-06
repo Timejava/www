@@ -1,0 +1,39 @@
+<?php
+$index = $_POST['index'];
+$xml = new DOMDocument();
+$xml->load('Trainee.xml');
+$root = $xml->getElementsByTagName('Trainees')->item(0);
+$trainees = $xml->getElementsByTagName('Trainee');
+if ($trainees->item($index) !== null) {
+    $root->removeChild($trainees->item($index));
+}
+$xml->save('Trainee.xml');
+header("Location: trainee.html");
+exit;
+?>
+de.
+<?php
+if (!isset($_POST['name'], $_POST['Email'], $_POST['Course'])) {
+    die("No data received");
+}
+$name   = trim($_POST['name']);
+$Email  = trim($_POST['Email']);
+$Course = trim($_POST['Course']);
+if ($name === "" || $Email === "" || $Course === "") {
+    die("All fields are required");
+}
+$xml = new DOMDocument("1.0", "UTF-8");
+$xml->preserveWhiteSpace = false;
+$xml->formatOutput = true;
+$xml->load('Trainee.xml');
+$root = $xml->getElementsByTagName('Trainees')->item(0);
+$trainee = $xml->createElement('Trainee');
+$trainee->appendChild($xml->createElement('name', $name));
+$trainee->appendChild($xml->createElement('Email', $Email));
+$trainee->appendChild($xml->createElement('Course', $Course));
+$root->appendChild($trainee);
+$xml->save('Trainee.xml');
+header("Location: trainee.html");
+exit;
+?>
+ad.

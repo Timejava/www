@@ -1,1 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="Trainee.xslt"?>
+<Trainees>
+  <Trainee>
+    <name>shahad</name>
+    <Email>shahad@Email.com</Email>
+    <Course> Data development </Course>
+  </Trainee>
+  <Trainee>
+    <name>Aisha</name>
+    <Email>Aisha@Email.com</Email>
+    <Course> Data development </Course>
+  </Trainee>
+  <Trainee>
+    <name>Nouf</name>
+    <Email>Nouf@Email.com</Email>
+    <Course> Data development </Course>
+  </Trainee>
+  <Trainee>
+    <name>Fahad</name>
+    <Email>Fahad@Email.com</Email>
+    <Course>Data development</Course>
+  </Trainee>
+  
+  <Trainee>
+    <name>shahad</name>
+    <Email>dem@gmail.com</Email>
+    <Course>sata</Course>
+  </Trainee>
+</Trainees>
+
+<xsl:stylesheet version="1.0"
+xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+<xsl:template match="/">
+<html>
+  <body>
+    <h2>Trainees</h2>
+<table border="1">
+      <tr bgcolor="#9acd32">
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+      </tr>
+<xsl:for-each select="Trainees/Trainee">
+ <tr>
+          <td><xsl:value-of select="name"/></td>
+          <td><xsl:value-of select="Email"/></td>
+ <td><xsl:value-of select="Course"/></td>
+ <td>
+  <form method="post" action="TraineeDelete.php">
+    <input type="hidden" name="index" value= "{position()-1}" />
+<input type="submit" name="Delete" value="Delete" />
+
+  </form>
+          </td>
+        </tr>
+</xsl:for-each>
+</table>
+</body>
+  </html>
+</xsl:template>
+</xsl:stylesheet>
+
 
